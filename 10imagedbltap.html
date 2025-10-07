@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .img,img{
+            width: 70vw;
+            height: 70vh;
+            position: relative;
+            object-fit: cover;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .img .in{
+            
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 13rem;
+            bottom: 0;
+            margin: auto;
+            object-fit: cover;
+            
+            
+        }
+
+        .in i{
+            /* opacity: 0.8; */
+            font-size: 4rem;
+            color: rgb(193, 10, 10);
+        }
+
+        .hide{
+            transform: scale(0);
+        }
+
+        
+
+        .like {
+            
+            border: 1px solid solid;
+            font-size: 2rem;
+            display: flex;
+            gap: 0.5rem;
+            position: relative;
+            top: 2px;
+            left: -20%;
+            place-items: center;
+            
+        }
+
+        .heartIcon {
+            /* border:  2px solid black; */
+            /* background-color: white; */
+        }
+
+
+    </style>
+
+</head>
+<body>
+
+    <div class="img">
+        <img src="https://images.unsplash.com/photo-1500463959177-e0869687df26?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8fA%3D%3D" alt="">
+        <div class="in hide">
+            <!-- <span  style="font-size:500%;color: red;" >&hearts;</span> -->
+            <i class="fa-sharp-duotone fa-solid fa-heart"></i>
+        </div>
+    </div>
+    <div class="like">
+        <span class="heartIcon" style="font-size: 50px;">♥</span>
+        <!-- <i class="fa-regular fa-heart heartIcon"></i> -->
+        <i class="fa-regular fa-comment"></i>
+        <i class="fa-regular fa-bookmark"></i>
+    </div>
+    
+
+
+    <script>
+        
+        let img = document.querySelector('img')
+        let heart = document.querySelector('.in') 
+        let heartIcon = document.querySelector(".heartIcon")
+        
+        img.addEventListener('dblclick', function (e) {
+            e.stopPropagation();
+            heart.style.transform = "scale(1)";
+            setTimeout(removed, 1000)
+            heartIcon.style.color = "red"
+            console.log(heartIcon);
+            
+        })
+
+        let turn = 1
+        function heartColor(){
+            heartIcon.addEventListener('click', () => {
+                if (turn){
+                    heartIcon.style.color = "red"
+                    turn = 0
+                }
+                else {
+                    heartIcon.style.color = "black"
+                    turn = 1
+                }
+
+        })
+        }
+
+        heartColor();
+
+        function removed(){
+            heart.style.transform = "scale(0)";
+        }
+       
+        
+        
+    </script>
+</body>
+</html>
